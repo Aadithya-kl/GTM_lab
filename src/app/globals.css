@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Light theme: warm plaster and chalk. The accent comes from the brand pack (src/brand). */
+:root {
+  color-scheme: light;
+  --bg: #f4f0e8;
+  --panel: #fffdfa;
+  --panel-2: #e8e2d8;
+  --ink: #171a1c;
+  --muted: #62665f;
+  --line: #ddd6c9;
+  --accent: #0f6b63;
+  --accent-ink: #ffffff;
+  --warn: #944500;
+  --red: #b91c1c;
+  --amber: #b7791f;
+  --green: #126b36;
+}
+
+/* Oxide: deep graphite, warm white and pale terracotta. */
+:root[data-theme="oxide"] {
+  color-scheme: dark;
+  --bg: #171918;
+  --panel: #21221f;
+  --panel-2: #2b2a25;
+  --ink: #f2eee5;
+  --muted: #b0a99d;
+  --line: #3c3a34;
+  --accent: #5cc8b8;
+  --accent-ink: #0b2a26;
+  --warn: #f59e0b;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --green: #4ade80;
+}
+
+/* No saved choice: follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #171918;
+    --panel: #21221f;
+    --panel-2: #2b2a25;
+    --ink: #f2eee5;
+    --muted: #b0a99d;
+    --line: #3c3a34;
+    --accent: #5cc8b8;
+    --accent-ink: #0b2a26;
+    --warn: #f59e0b;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --green: #4ade80;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-warn: var(--warn);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prospect map: grey tiles so the pins carry the color, inverted in the dark theme. */
+.prospect-map .leaflet-container {
+  background: var(--panel-2);
+  font: inherit;
+}
+.prospect-map .leaflet-tile-pane {
+  filter: grayscale(1) brightness(1.04) contrast(0.9);
+}
+:root[data-theme="oxide"] .prospect-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.85) contrast(0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .prospect-map .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) brightness(0.85) contrast(0.85);
+  }
+}
+.prospect-map .pin {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+  fill-opacity: 0.9;
+}
+.prospect-map .pin-A {
+  fill: var(--green);
+}
+.prospect-map .pin-B {
+  fill: var(--accent);
+}
+.prospect-map .pin-C {
+  fill: var(--warn);
+}
+.prospect-map .pin-D {
+  fill: var(--muted);
+}
+.prospect-map .pin-picked {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.prospect-map .pin-selected {
+  stroke: var(--red);
+  stroke-width: 3;
+}
+.prospect-map .leaflet-tooltip {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.prospect-map .leaflet-tooltip-top::before {
+  border-top-color: var(--panel);
+}
+.prospect-map .leaflet-bar a {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.prospect-map .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  color: var(--muted);
+}
+.prospect-map .leaflet-control-attribution a {
+  color: var(--accent);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}

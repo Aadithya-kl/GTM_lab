@@ -1,0 +1,96 @@
+# GTM Lab
+
+A go-to-market decision workbench. It takes a product from "what can we prove?" to "should we do
+this, and how?" in four steps, on real New York City building data.
+
+This copy is **white-labeled** for **Clearline**, a fictional company that sells thin-glass window
+inserts to NYC building owners facing Local Law 97 fines. The company and its claims are invented and
+labeled as such; the buildings, the law and the category benchmarks are real public data.
+
+![Home](docs/screenshots/home.png)
+
+## The four steps
+
+| Step | Question | You leave with |
+| --- | --- | --- |
+| 1 · Validate | What can the company prove today, and what is still modeled? | An evidence ledger: measured, modeled and what reps can say |
+| 2 · Define | Who should we sell to, and how big is the opportunity? | An ICP and sales motion, a sized market and a ranked list of NYC prospects |
+| 3 · Build | Does the deal pay off, and can we win it? | Deal economics, customer savings, prices, quotes and qualified outbound |
+| 4 · Decide | Is it worth pursuing, and what happens next? | A go / no-go decision and an execution plan, stress-tested by a skeptical CFO |
+
+## What's real and what's fictional
+
+**Real, from public sources**
+- About 2,000 NYC buildings: 2024 LL84 energy benchmarking, MapPLUTO lot data and LL11 façade
+  filings from NYC Open Data, snapshotted by the scripts in `scripts/`.
+- Local Law 97 limits, emission coefficients and the $268-per-ton penalty, applied per building.
+- Category benchmarks for window inserts: GSA's Green Proving Ground test, PNNL modeling, AERC
+  certification and Con Edison's LL97-linked incentive, each linked to its source.
+- Named competitors (inserts, films, vacuum glass, smart glass), each with a source and an as-of date.
+
+**Fictional**
+- Clearline: its product, specifications, pilots, prices and claims. Its case studies are marked
+  illustrative everywhere they appear and are never counted as evidence.
+
+## Highlights
+
+- **LL97 screening and grading.** Every building gets emissions, 2024/2030 limits, fines and a grade
+  for fit, deal size, exposure and façade signals, on a map, 50 rows a page.
+- **Deal economics with uncertainty.** Owner and operator cash flows, payback, NPV, IRR, a tornado
+  chart and a Monte Carlo range. Savings are sized per square foot of glass, calibrated to GSA's
+  test, instead of a flat percentage of the bill.
+- **An adversarial CFO review.** Deterministic red flags on the live numbers, plus an AI review whose
+  objections must cite the facts they attack; ungrounded ones are dropped.
+- **An AI co-author.** A tool-calling agent reads the plan and proposes edits the user accepts or
+  ignores. It never changes anything on its own.
+- **Public AI with a budget.** Each call reserves its worst-case tokens against a daily cap in one
+  Convex transaction, with per-visitor rate limits keyed on an anonymous hash, and a kill switch.
+- **White-label by design.** One brand pack holds everything company-specific; a test fails if the
+  original client's name ever comes back. See [docs/WHITE_LABEL.md](docs/WHITE_LABEL.md).
+
+| | |
+| --- | --- |
+| ![ICP & sales motion](docs/screenshots/icp.png) | ![NYC prospects](docs/screenshots/accounts.png) |
+| ![Deal economics](docs/screenshots/economics.png) | ![Adversarial review](docs/screenshots/red-team.png) |
+
+## Stack
+
+- Next.js 16 (App Router), React 19, Tailwind CSS 4
+- Convex: the shared pipeline and quotes, the AI token ledger, rate limits, a nightly demo reset
+- AI SDK 7 on Amazon Bedrock (or the Vercel AI Gateway), with structured output and tool calls
+- Node's built-in test runner: models, data checks and guardrails, no extra test framework
+
+## Run it locally
+
+```sh
+npm ci
+cp .env.example .env.local   # AI and Convex are optional; pages work without them
+npx convex dev               # once: links or creates a Convex deployment, then keeps it in sync
+npm run dev
+```
+
+Without Convex the pipeline and quotes stay in the browser and AI features are off. With Convex,
+set `APP_SERVER_SECRET` in both `.env.local` and the Convex deployment
+(`npx convex env set APP_SERVER_SECRET ...`). AI needs the Bedrock or AI Gateway variables in
+`.env.example`.
+
+## Checks
+
+```sh
+npm run check   # tsc, eslint, all tests
+npm run build
+```
+
+`TESTING.md` covers the economics model in depth, including golden scenarios.
+
+## Deploy
+
+Vercel with the Convex Marketplace integration: the build command in `vercel.json` deploys Convex
+functions and then builds Next.js. Set `APP_SERVER_SECRET`, the AI variables and
+`AI_DAILY_TOKEN_CAP` in Vercel, and `APP_SERVER_SECRET` plus `DEMO_RESET=1` in Convex so shared demo
+data clears every night.
+
+## Data and disclaimer
+
+Building data comes from NYC Open Data and is subject to its terms of use. Every figure is a
+screening estimate, not engineering, legal or investment advice.

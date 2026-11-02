@@ -1,0 +1,137 @@
+{
+  "source": "NYC Open Data · LL84 benchmarking (5zyy-y8am)",
+  "reportYear": 2024,
+  "fetched": "2026-10-29",
+  "byType": {
+    "Office": {
+      "buildings": 2575,
+      "gfa": 537565735,
+      "pre1985Buildings": 2170,
+      "pre1985Gfa": 430922860,
+      "pre1985Over2030Buildings": 855,
+      "pre1985Over2030Gfa": 194987513,
+      "over2030Buildings": 1013,
+      "over2030Gfa": 247417861
+    },
+    "College/University": {
+      "buildings": 328,
+      "gfa": 36419348,
+      "pre1985Buildings": 269,
+      "pre1985Gfa": 29401961,
+      "pre1985Over2030Buildings": 85,
+      "pre1985Over2030Gfa": 12278579,
+      "over2030Buildings": 105,
+      "over2030Gfa": 15167678
+    },
+    "Multifamily Housing": {
+      "buildings": 25256,
+      "gfa": 2188099154,
+      "pre1985Buildings": 20455,
+      "pre1985Gfa": 1647774048,
+      "pre1985Over2030Buildings": 9741,
+      "pre1985Over2030Gfa": 857031099,
+      "over2030Buildings": 11562,
+      "over2030Gfa": 1090500480
+    },
+    "Hotel": {
+      "buildings": 686,
+      "gfa": 88816717,
+      "pre1985Buildings": 298,
+      "pre1985Gfa": 45700819,
+      "pre1985Over2030Buildings": 180,
+      "pre1985Over2030Gfa": 30441859,
+      "over2030Buildings": 424,
+      "over2030Gfa": 59930887
+    },
+    "Hospital (General Medical & Surgical)": {
+      "buildings": 168,
+      "gfa": 50597886,
+      "pre1985Buildings": 145,
+      "pre1985Gfa": 44809730,
+      "pre1985Over2030Buildings": 46,
+      "pre1985Over2030Gfa": 20838327,
+      "over2030Buildings": 52,
+      "over2030Gfa": 22061894
+    },
+    "K-12 School": {
+      "buildings": 1958,
+      "gfa": 209536691,
+      "pre1985Buildings": 1605,
+      "pre1985Gfa": 179105359,
+      "pre1985Over2030Buildings": 1006,
+      "pre1985Over2030Gfa": 117163042,
+      "over2030Buildings": 1270,
+      "over2030Gfa": 142423010
+    },
+    "Museum": {
+      "buildings": 70,
+      "gfa": 8567621,
+      "pre1985Buildings": 56,
+      "pre1985Gfa": 7702409,
+      "pre1985Over2030Buildings": 22,
+      "pre1985Over2030Gfa": 6195882,
+      "over2030Buildings": 33,
+      "over2030Gfa": 7043548
+    },
+    "Performing Arts": {
+      "buildings": 86,
+      "gfa": 7514606,
+      "pre1985Buildings": 74,
+      "pre1985Gfa": 6519999,
+      "pre1985Over2030Buildings": 37,
+      "pre1985Over2030Gfa": 2747838,
+      "over2030Buildings": 44,
+      "over2030Gfa": 3082264
+    },
+    "Other - Entertainment/Public Assembly": {
+      "buildings": 84,
+      "gfa": 4044896,
+      "pre1985Buildings": 62,
+      "pre1985Gfa": 3641980,
+      "pre1985Over2030Buildings": 11,
+      "pre1985Over2030Gfa": 1936993,
+      "over2030Buildings": 14,
+      "over2030Gfa": 2076693
+    },
+    "Restaurant": {
+      "buildings": 30,
+      "gfa": 823721,
+      "pre1985Buildings": 26,
+      "pre1985Gfa": 751241,
+      "pre1985Over2030Buildings": 6,
+      "pre1985Over2030Gfa": 256119,
+      "over2030Buildings": 7,
+      "over2030Gfa": 292413
+    },
+    "Other - Restaurant/Bar": {
+      "buildings": 9,
+      "gfa": 209360,
+      "pre1985Buildings": 8,
+      "pre1985Gfa": 150340,
+      "pre1985Over2030Buildings": 4,
+      "pre1985Over2030Gfa": 127527,
+      "over2030Buildings": 4,
+      "over2030Gfa": 127527
+    },
+    "Fitness Center/Health Club/Gym": {
+      "buildings": 134,
+      "gfa": 6541517,
+      "pre1985Buildings": 92,
+      "pre1985Gfa": 4570558,
+      "pre1985Over2030Buildings": 56,
+      "pre1985Over2030Gfa": 3096647,
+      "over2030Buildings": 86,
+      "over2030Gfa": 4648460
+    },
+    "Retail Store": {
+      "buildings": 422,
+      "gfa": 34303926,
+      "pre1985Buildings": 281,
+      "pre1985Gfa": 21839329,
+      "pre1985Over2030Buildings": 131,
+      "pre1985Over2030Gfa": 11582401,
+      "over2030Buildings": 214,
+      "over2030Gfa": 19839138
+    }
+  }
+}
