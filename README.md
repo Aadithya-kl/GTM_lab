@@ -1,5 +1,14 @@
 # GTM Lab
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/leonardosor/GTM_lab/actions/workflows/ci.yml/badge.svg)](https://github.com/leonardosor/GTM_lab/actions/workflows/ci.yml)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Good first issues](https://img.shields.io/github/issues/leonardosor/GTM_lab/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/leonardosor/GTM_lab/labels/good%20first%20issue)
+[![Live demo](https://img.shields.io/badge/demo-gtmlab--ten.vercel.app-black?logo=vercel)](https://gtmlab-ten.vercel.app)
+
+> **Open source and up for grabs.** Fork it, rebrand it for your own product, or help build it out:
+> see [Contributing](#contributing).
+
 A go-to-market decision workbench. It takes a product from "what can we prove?" to "should we do
 this, and how?" in four steps, on real New York City building data.
 
@@ -77,7 +86,7 @@ set `APP_SERVER_SECRET` in both `.env.local` and the Convex deployment
 ## Checks
 
 ```sh
-npm run check   # tsc, eslint, all tests
+npm run check   # route types, tsc, eslint, all tests
 npm run build
 ```
 
@@ -94,3 +103,20 @@ data clears every night.
 
 Building data comes from NYC Open Data and is subject to its terms of use. Every figure is a
 screening estimate, not engineering, legal or investment advice.
+
+## Contributing
+
+Contributions are welcome, from typo fixes to new cities. Start with
+[`good first issue`](https://github.com/leonardosor/GTM_lab/labels/good%20first%20issue) or
+[`help wanted`](https://github.com/leonardosor/GTM_lab/labels/help%20wanted), and read
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup and the PR checklist. Everyone taking part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+Ideas that would help most:
+- A second brand pack for a different product, proving the white-label design
+- Benchmarking laws beyond NYC (Boston BERDO, Washington DC BEPS, Denver Energize Denver)
+- Tests for the modules that don't have them yet
+
+## License
+
+[MIT](LICENSE) © Leo Cedeño. NYC Open Data remains subject to its own terms of use.

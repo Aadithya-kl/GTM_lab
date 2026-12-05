@@ -2,13 +2,14 @@
   "name": "gtm-lab",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/**/*.test.mts\"",
-    "check": "tsc --noEmit && eslint && npm test"
+    "check": "next typegen && tsc --noEmit && eslint && npm test"
   },
   "dependencies": {
     "@ai-sdk/amazon-bedrock": "^5.0.130",

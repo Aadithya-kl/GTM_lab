@@ -41,7 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.env*
-
 # Local agent skill links (the skill itself is tracked in .agents/ and skills-lock.json)
 .claude/
