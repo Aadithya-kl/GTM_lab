@@ -6,9 +6,74 @@ import { AiBadge } from "@/components/nav";
 import { TIERS, type Tier } from "@/data/evidence";
 import { Card, PageHeader, TierBadge } from "@/components/ui";
 
+const REPO = "https://github.com/leonardosor/GTM_lab";
+
+const ABOUT = [
+  {
+    title: "What it does",
+    body: `Validate what you can prove, size the market from real New York City building records, model deal economics, then decide go or no-go. This demo runs it for ${BRAND.company}, a fictional company selling to buildings that face Local Law 97 fines.`,
+    cta: "How it works",
+    href: "/about",
+  },
+  {
+    title: "Why use it",
+    body: "Most GTM plans are opinions in a spreadsheet. Here every claim has an evidence tier, every market number traces back to a real building, and an AI CFO attacks the plan using only facts it can cite.",
+    cta: "See the CFO review",
+    href: "/red-team",
+  },
+  {
+    title: "Who it's for",
+    body: "Founders picking a first market, sales and marketing leads who need a plan they can defend, analysts stress-testing a thesis, and developers who want an MIT-licensed project to fork and rebrand.",
+    cta: "Fork it on GitHub",
+    href: REPO,
+  },
+];
+
 export default function Home() {
   return (
     <>
+      {BRAND.demo && (
+        <section aria-labelledby="about-gtm-lab" className="mb-14 rounded-2xl border border-accent/30 bg-panel px-6 py-10 text-center sm:px-10 sm:py-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Open source · MIT licensed</p>
+          <h2 id="about-gtm-lab" className="mx-auto mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            Make go-to-market decisions on evidence, not opinions
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted text-pretty">
+            GTM Lab takes a product from &ldquo;what can we prove?&rdquo; to &ldquo;should we do this, and how?&rdquo; in four steps, on real public data.
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-5xl gap-4 text-left md:grid-cols-3">
+            {ABOUT.map((a) => (
+              <div key={a.title} className="flex flex-col rounded-xl border border-line bg-bg p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent">{a.title}</p>
+                <p className="mt-2 flex-1 text-sm text-pretty">{a.body}</p>
+                {a.href.startsWith("http") ? (
+                  <a href={a.href} target="_blank" rel="noreferrer" className="mt-4 text-sm font-medium text-accent hover:underline">
+                    {a.cta} ↗
+                  </a>
+                ) : (
+                  <Link href={a.href} className="mt-4 text-sm font-medium text-accent hover:underline">
+                    {a.cta} →
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link href={FLOW[0].pages[0].href} className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90">
+              Start with step 1: {FLOW[0].label} →
+            </Link>
+            <Link href="/about" className="rounded-lg border border-line bg-bg px-5 py-2.5 text-sm font-semibold hover:border-accent">
+              About this demo
+            </Link>
+            <a href={REPO} target="_blank" rel="noreferrer" className="rounded-lg border border-line bg-bg px-5 py-2.5 text-sm font-semibold hover:border-accent">
+              View on GitHub ↗
+            </a>
+          </div>
+        </section>
+      )}
+
       <PageHeader kicker={`${BRAND.company} · B2B ICP & GTM`} title="Pick a first market and test it">
         Thesis: <strong className="text-ink">{BRAND.home.thesis}</strong>{" "}
         Use this workbench to pick target segments, map who buys, model deal economics, and list what still needs proof.
@@ -21,40 +86,6 @@ export default function Home() {
           </>
         )}
       </PageHeader>
-
-      {BRAND.demo && (
-        <section className="mb-12 grid gap-4 lg:grid-cols-3">
-          <Card>
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">What it is</p>
-            <p className="mt-2 text-sm">
-              GTM Lab is an open-source workbench for go-to-market decisions. It takes a product from &ldquo;what can we prove?&rdquo; to
-              &ldquo;should we do this, and how?&rdquo; in four steps (validate, define, build, decide) on real public data instead of a blank
-              slide deck. This demo runs it for {BRAND.company}, a fictional company selling to New York City buildings that face Local Law 97 fines.
-            </p>
-          </Card>
-          <Card>
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Why use it</p>
-            <p className="mt-2 text-sm">
-              Most GTM plans are opinions in a spreadsheet. Here every claim carries an evidence tier, every market number traces back to a
-              building in city records, and deal economics come with payback, NPV and an uncertainty range. An AI CFO attacks the plan, but
-              only with facts it can cite, so you find the weak spots before a buyer does.
-            </p>
-          </Card>
-          <Card>
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Who it&apos;s for</p>
-            <p className="mt-2 text-sm">
-              Founders and product leaders picking a first market. Sales and marketing leads who need an ICP, a target list and a talk track
-              they can defend. Analysts and investors stress-testing a thesis. And developers who want a forkable, MIT-licensed starting
-              point: swap one brand file and it&apos;s yours.
-            </p>
-            <p className="mt-3 text-sm">
-              <a href="https://github.com/leonardosor/GTM_lab" target="_blank" rel="noreferrer" className="text-accent hover:underline">
-                View the source on GitHub ↗
-              </a>
-            </p>
-          </Card>
-        </section>
-      )}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {(Object.keys(TIERS) as Tier[]).map((t) => (

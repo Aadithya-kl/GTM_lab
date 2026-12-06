@@ -206,17 +206,9 @@ export function Sidebar() {
         <div className="mb-4 px-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">GTM workspace</p>
           <p className="mt-1 text-xs leading-snug text-muted">Your path from market opportunity to a GTM decision.</p>
-          {BRAND.demo && (
-            <Link
-              href="/about"
-              aria-current={path === "/about" ? "page" : undefined}
-              className={`mt-1 inline-block text-xs ${path === "/about" ? "font-semibold text-ink" : "text-accent hover:underline"}`}
-            >
-              About this demo →
-            </Link>
-          )}
         </div>
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-y-1">
+          <span className="flex gap-1">
           <Link
             href="/"
             aria-current={path === "/" ? "page" : undefined}
@@ -224,6 +216,16 @@ export function Sidebar() {
           >
             Overview
           </Link>
+          {BRAND.demo && (
+            <Link
+              href="/about"
+              aria-current={path === "/about" ? "page" : undefined}
+              className={`rounded-md px-3 py-1.5 text-sm ${path === "/about" ? "bg-panel-2 font-semibold text-ink" : "text-muted hover:bg-panel-2 hover:text-ink"}`}
+            >
+              About
+            </Link>
+          )}
+          </span>
           <span className="flex gap-1 text-[11px] text-muted">
             <button onClick={() => setAll(true)} className="rounded px-1 hover:text-ink" title="Expand all steps">Expand</button>
             <button onClick={() => setAll(false)} className="rounded px-1 hover:text-ink" title="Collapse all but the current step">Collapse</button>
