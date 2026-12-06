@@ -22,6 +22,40 @@ export default function Home() {
         )}
       </PageHeader>
 
+      {BRAND.demo && (
+        <section className="mb-12 grid gap-4 lg:grid-cols-3">
+          <Card>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">What it is</p>
+            <p className="mt-2 text-sm">
+              GTM Lab is an open-source workbench for go-to-market decisions. It takes a product from &ldquo;what can we prove?&rdquo; to
+              &ldquo;should we do this, and how?&rdquo; in four steps (validate, define, build, decide) on real public data instead of a blank
+              slide deck. This demo runs it for {BRAND.company}, a fictional company selling to New York City buildings that face Local Law 97 fines.
+            </p>
+          </Card>
+          <Card>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Why use it</p>
+            <p className="mt-2 text-sm">
+              Most GTM plans are opinions in a spreadsheet. Here every claim carries an evidence tier, every market number traces back to a
+              building in city records, and deal economics come with payback, NPV and an uncertainty range. An AI CFO attacks the plan, but
+              only with facts it can cite, so you find the weak spots before a buyer does.
+            </p>
+          </Card>
+          <Card>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Who it&apos;s for</p>
+            <p className="mt-2 text-sm">
+              Founders and product leaders picking a first market. Sales and marketing leads who need an ICP, a target list and a talk track
+              they can defend. Analysts and investors stress-testing a thesis. And developers who want a forkable, MIT-licensed starting
+              point: swap one brand file and it&apos;s yours.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://github.com/leonardosor/GTM_lab" target="_blank" rel="noreferrer" className="text-accent hover:underline">
+                View the source on GitHub ↗
+              </a>
+            </p>
+          </Card>
+        </section>
+      )}
+
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {(Object.keys(TIERS) as Tier[]).map((t) => (
           <Card key={t} className="p-4">
