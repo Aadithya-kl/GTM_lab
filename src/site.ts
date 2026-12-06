@@ -2,8 +2,11 @@
 // author block stays hidden while the name is empty.
 export const SITE = {
   author: {
-    name: "",
-    role: "",
-    links: [] as { label: string; href: string }[],
+    name: "Leo Cedeño",
+    role: "Data scientist",
+    links: [
+      { label: "GitHub", href: "https://github.com/leonardosor" },
+      { label: "Portfolio", href: "https://leonardosor.github.io" },
+    ] as { label: string; href: string }[],
   },
 };
