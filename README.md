@@ -9,6 +9,38 @@
 > **Open source and up for grabs.** Fork it, rebrand it for your own product, or help build it out:
 > see [Contributing](#contributing).
 
+## Why contribute?
+
+**Most portfolio projects use toy data. This one makes real decisions on real data.**
+GTM Lab screens about 2,000 actual NYC buildings against a climate law with $268-per-ton fines,
+then works through whether a product is worth selling: who to sell to, what deals pay off,
+and whether a skeptical CFO would sign. Your code ends up in a live app people can use.
+
+**What you'll get to work on**
+- 📊 **Data**: NYC Open Data pipelines, building-level emissions and fines, market sizing
+- 🤖 **AI that's held accountable**: tool-calling agents, structured output, an AI critic whose
+  objections must cite facts, and per-visitor token budgets
+- 💰 **Finance models**: NPV, IRR, payback, Monte Carlo and tornado charts, backed by tests
+  that pin down the expected numbers
+- 🧱 **Modern full stack**: Next.js 16, React 19, Convex, Tailwind 4, Vercel
+
+**Who it's for**
+- Data scientists and analysts who want a real-world project to point to
+- Engineers curious about LLM agents with guardrails, not demos
+- Climate-tech, proptech and GTM folks who know the domain better than the code does
+
+**Why it's easy to start**
+- Runs locally with zero keys: no Convex or AI account needed
+- Good first issues are scoped, with the files and expected tests named
+- 134 tests and CI tell you right away if something broke
+- PRs get a reply quickly from a maintainer who wants you to succeed
+
+**Where it's headed**
+- [ ] More cities beyond NYC: Boston, DC, Denver ([#4](https://github.com/leonardosor/GTM_lab/issues/4))
+- [ ] A second brand pack to prove anyone can fork and rebrand it ([#3](https://github.com/leonardosor/GTM_lab/issues/3))
+- [ ] Monthly data refresh, automated ([#5](https://github.com/leonardosor/GTM_lab/issues/5))
+- [ ] Accessible maps and charts ([#6](https://github.com/leonardosor/GTM_lab/issues/6))
+
 A go-to-market decision workbench. It takes a product from "what can we prove?" to "should we do
 this, and how?" in four steps, on real New York City building data.
 
